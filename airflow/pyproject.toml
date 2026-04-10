@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "module_airflow"
+version = "1.0.14"
+description = ""
+authors = ["jan <jan@jkc-be.com>"]
+packages = [
+    { include = "module_airflow", from = "src" },
+]
+
+[tool.poetry.dependencies]
+python = "~3.12"
+# add references to other modules
+# make sure not to go circular
+#secrets_env = { path = "../python/secrets_env" }
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.4.2"
+flake8 = "^7.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

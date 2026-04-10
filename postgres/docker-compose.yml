@@ -1,0 +1,20 @@
+---
+# Makefile sure to add network: common_network, using:
+#     docker network create common_network
+
+# creates two postgres databases: source_db and target_db
+# user, db and password set to default values: postgress
+
+services:
+  postgres-db:
+    container_name: postgres-module-postgres
+    image: postgres:15.6
+    restart: unless-stopped
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d/
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - 5401:5432

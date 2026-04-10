@@ -1,0 +1,17 @@
+---
+mode: Mainline
+
+# Version increments based on commit messages
+major-version-bump-message: ^(BREAKING CHANGE:|feat!:|major:)
+minor-version-bump-message: "^minor:"
+patch-version-bump-message: "^patch:"
+no-bump-message: ^(docs:|style:|refactor:|test:|chore:)
+
+branches:
+  main:
+    regex: ^master$|^main$
+    mode: ContinuousDelivery
+    tag: ""
+    increment: Patch
+    prevent-increment-of-merged-branch-version: true
+    track-merge-target: false

@@ -1,0 +1,13 @@
+.idea
+
+logs/
+.logs
+*.log
+dbt.log
+
+target/
+tests/
+.run
+
+package-lock.yml
+dbt_packages

@@ -1,0 +1,11 @@
+---
+version: 2
+
+sources:
+  - name: examples
+    schema: public
+    tables:
+      - name: cities
+        description: A table containing city records.
+      - name: hw25000
+        description: Sample table containing height and weight

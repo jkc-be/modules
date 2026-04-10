@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "module_postgres"
+version = "1.0.14"
+description = ""
+authors = ["jan <jan@jkc-be.com>"]
+packages = [
+    { include = "module_postgres", from = "src" },
+]
+
+[tool.poetry.dependencies]
+python = "~3.12"
+psycopg2-binary = "^2.9.9"
+python-dotenv = "^1.0.1"
+# add references to other modules
+# make sure not to go circular
+#secrets_env = { path = "../python/secrets_env" }
+coverage = "^7.6.10"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.4.2"
+flake8 = "^7.0.0"
+pre-commit = "^4.0.1"
+sqlfluff = "^3.3.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

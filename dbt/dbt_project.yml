@@ -1,0 +1,49 @@
+---
+name: dbt_template
+version: 0.0.1
+config-version: 2
+
+profile: "{{ env_var('DBT_PROFILE', 'default') }}"
+
+model-paths: [models]
+analysis-paths: [analyses]
+test-paths: [tests]
+seed-paths: [seeds]
+macro-paths: [macros]
+snapshot-paths: [snapshots]
+
+on-run-start:
+  - '{{ create_schemas() }}'
+
+target-path: target
+clean-targets:
+  - target
+  - dbt_packages
+
+dispatch:
+  - macro_namespace: dbt
+    search_order:
+      - examples
+      - dbt
+
+vars:
+  hash: SHA
+  table_prefix:
+  run_id: manual
+  enable_ghost_records: true
+  system_record_value: SYSTEM
+  unit_tests_config:
+    input_format: csv
+    column_separator: '|'
+    line_separator: "\n"
+    type_separator: '::'
+
+models:
+  dbt_artifacts:
+    +schema: dbt_artifacts
+  publish:
+    +schema: public
+    +prefix: false
+
+on-run-end:
+  - '{{ dbt_artifacts.upload_results(results) }}'

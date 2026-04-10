@@ -1,0 +1,1 @@
+docker build --target build -f Dockerfile -t python3.10.12-bookworm_build . && docker run -v C:\Users\jan\PycharmProjects\gitlab\poc\tennis:/app --name tennis python3.10.12-bookworm_build
